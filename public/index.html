@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Truckline FM - Radio Online Interactiva</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">
+                    <i class="fas fa-microphone"></i> Truckline FM
+                </h1>
+                <p class="tagline">Radio Online Interactiva</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Player Section -->
+            <section class="player-section">
+                <div class="player-card">
+                    <div class="now-playing-header">
+                        <h2>En Vivo Ahora</h2>
+                        <span class="live-indicator">
+                            <span class="live-dot"></span> LIVE
+                        </span>
+                    </div>
+
+                    <!-- YouTube Player -->
+                    <div class="youtube-player">
+                        <div id="player"></div>
+                    </div>
+
+                    <!-- Song Info -->
+                    <div class="song-info">
+                        <h3 id="currentSongTitle" class="song-title">Esperando canción...</h3>
+                        <p id="currentSongStatus" class="song-status">Agrega una canción a la cola</p>
+                    </div>
+
+                    <!-- Controls -->
+                    <div class="player-controls">
+                        <button id="prevBtn" class="control-btn" title="Anterior">
+                            <i class="fas fa-backward-step"></i>
+                        </button>
+                        <button id="playPauseBtn" class="control-btn play-btn" title="Reproducir">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button id="nextBtn" class="control-btn" title="Siguiente">
+                            <i class="fas fa-forward-step"></i>
+                        </button>
+                        <button id="stopBtn" class="control-btn" title="Detener">
+                            <i class="fas fa-stop"></i>
+                        </button>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="progress-container">
+                        <span id="currentTime" class="time">0:00</span>
+                        <div class="progress-bar">
+                            <div id="progress" class="progress"></div>
+                        </div>
+                        <span id="duration" class="time">0:00</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="input-card">
+                    <h3><i class="fas fa-link"></i> Agregar Canción</h3>
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="urlInput" 
+                            placeholder="Pega el enlace de YouTube aquí (ej: https://www.youtube.com/watch?v=...)"
+                            class="url-input"
+                        >
+                        <button id="addBtn" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Agregar
+                        </button>
+                    </div>
+                    <p class="input-hint">
+                        <i class="fas fa-info-circle"></i>
+                        Puedes usar enlaces cortos (youtu.be) o enlaces completos de YouTube
+                    </p>
+                </div>
+            </section>
+
+            <!-- Two Column Layout -->
+            <div class="content-grid">
+                <!-- Queue Section -->
+                <section class="queue-section">
+                    <div class="section-card">
+                        <h3 class="section-title">
+                            <i class="fas fa-list"></i> Cola de Reproducción
+                        </h3>
+                        <div id="queueContainer" class="queue-container">
+                            <p class="empty-state">
+                                <i class="fas fa-music"></i>
+                                La cola está vacía. ¡Agrega una canción!
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Favorites Section -->
+                <section class="favorites-section">
+                    <div class="section-card">
+                        <h3 class="section-title">
+                            <i class="fas fa-heart"></i> Mis Favoritos
+                        </h3>
+                        <div id="favoritesContainer" class="favorites-container">
+                            <p class="empty-state">
+                                <i class="fas fa-bookmark"></i>
+                                Sin favoritos aún. ¡Agrega canciones a favoritos!
+                            </p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Truckline FM | Hecho con <i class="fas fa-heart"></i> por LukitaETS</p>
+        </footer>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <!-- YouTube IFrame API -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+
+    <!-- Scripts -->
+    <script src="js/player.js"></script>
+    <script src="js/queue.js"></script>
+    <script src="js/favorites.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
